@@ -27,8 +27,10 @@ const formatTime = (t: number) => {
   return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
 }
 
-const seek = (e: MouseEvent<HTMLDivElement>) => {
-  const rect = e.currentTarget.getBoundingClientRect()
+const seek = (e: MouseEvent) => {
+  const target = e.currentTarget as HTMLElement
+  if (!target) return
+  const rect = target.getBoundingClientRect()
   const percent = (e.clientX - rect.left) / rect.width
   currentTime.value = percent * duration.value
   progress.value = percent * 100

@@ -263,7 +263,7 @@ onMounted(() => {
         <div 
           v-for="cat in categories.slice(1)" 
           :key="cat.id"
-          @click="router.push('/courses', { cat: cat.id })"
+          @click="router.push({ path: '/courses', query: { cat: cat.id } })"
           class="glass-card p-4 rounded-card text-center cursor-pointer hover:border-brand-purple/30 transition-all duration-300 hover:-translate-y-1 group"
         >
           <div class="text-2xl mb-2 group-hover:scale-110 transition-transform">{{ cat.icon }}</div>

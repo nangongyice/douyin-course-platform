@@ -95,7 +95,7 @@ onMounted(() => {
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
               </svg>
-              约{{ course?.videoCount * 12 }}小时
+              约{{ (course?.videoCount ?? 0) * 12 }}小时
             </span>
             <span>更新于 2024.03.15</span>
           </div>
